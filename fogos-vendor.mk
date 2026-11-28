@@ -3188,7 +3188,27 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/fogos/proprietary/product/etc/permissions/privapp-permissions-com.google.android.euicc.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-com.google.android.euicc.xml \
     vendor/motorola/fogos/proprietary/recovery/root/vendor/firmware/ILITEK_FW:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/ILITEK_FW \
     vendor/motorola/fogos/proprietary/recovery/root/vendor/firmware/chipone_firmware.bin:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/chipone_firmware.bin \
+    vendor/motorola/fogos/proprietary/system/etc/permissions/com.motorola.frameworks.core.addon.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.frameworks.core.addon.xml \
+    vendor/motorola/fogos/proprietary/system/etc/permissions/com.motorola.motosignature.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/com.motorola.motosignature.xml \
+    vendor/motorola/fogos/proprietary/system/etc/permissions/moto-core_services.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/moto-core_services.xml \
     vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.hotwordenrollment.common.util.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.camera.desktop.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.camera.desktop.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.camera3.content.ai.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.camera3.content.ai.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.camera3.fogos.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.camera3.fogos.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.camera3.lens.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.camera3.lens.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.camera3.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.camera3.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.imager.v.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.imager.v.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.imagertuning.v.fogos.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.imagertuning.v.fogos.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.imagertuning.v.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.imagertuning.v.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/com.motorola.libimgTuner.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.motorola.libimgTuner.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/deviceowner-configuration-com.motorola.camera3.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/deviceowner-configuration-com.motorola.camera3.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/privapp-permissions-com.motorola.camera3.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.motorola.camera3.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/privapp-permissions-com.motorola.imagertuning.v.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.motorola.imagertuning.v.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/permissions/privapp-permissions-com.motorola.motcameradesktop.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.motorola.motcameradesktop.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/public.libraries-motocameradesktop.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/public.libraries-motocameradesktop.txt \
+    vendor/motorola/fogos/proprietary/system_ext/etc/public.libraries-motoimagetuner.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/public.libraries-motoimagetuner.txt \
+    vendor/motorola/fogos/proprietary/system_ext/etc/sysconfig/hiddenapi-whitelist-com.motorola.camera3.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/hiddenapi-whitelist-com.motorola.camera3.xml \
+    vendor/motorola/fogos/proprietary/system_ext/etc/sysconfig/hiddenapi-whitelist-com.motorola.motcameradesktop.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/hiddenapi-whitelist-com.motorola.motcameradesktop.xml \
     vendor/motorola/fogos/proprietary/vendor/etc/SVIConfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/SVIConfig.xml \
     vendor/motorola/fogos/proprietary/vendor/etc/acdbdata/Bluetooth_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/Bluetooth_cal.acdb \
     vendor/motorola/fogos/proprietary/vendor/etc/acdbdata/General_cal.acdb:$(TARGET_COPY_OUT_VENDOR)/etc/acdbdata/General_cal.acdb \
@@ -3286,6 +3306,7 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/fogos/proprietary/vendor/usr/keylayout/uinput_nav.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput_nav.kl
 
 PRODUCT_PACKAGES += \
+    motorola.hardware.camera.imgtuner.aidl-V1-ndk \
     libacdbloader \
     com.mot.eeprom.mot_gt24p256c_s5kjns_eeprom \
     com.mot.eeprom.mot_gt24p64b_ov16a1q_eeprom \
@@ -3451,11 +3472,23 @@ PRODUCT_PACKAGES += \
     sensors.ssc \
     vendor.goodix.hardware.biometrics.fingerprint@3.0 \
     vendor.qti.hardware.camera.postproc@1.0-service-impl \
+    libimgTuner_jni.motoimagetuner \
+    MotoSignature2App \
+    MotoSignatureApp \
     EuiccPartnerApp \
     EuiccGoogle \
     HotwordEnrollmentOKGoogleHEXAGON_WIDEBAND \
     HotwordEnrollmentXGoogleHEXAGON_WIDEBAND \
+    MotCamera3AI \
+    ImagerTuning-V \
+    MotCamera4 \
+    com.motorola.frameworks.core.addon \
+    com.motorola.motosignature \
+    moto-core_services \
     com.android.hotwordenrollment.common.util \
+    com.motorola.hardware.camera.desktop \
+    com.motorola.imager.v \
+    com.motorola.libimgTuner \
     capsense_reset \
     android.hardware.biometrics.fingerprint@2.1-goodixservice \
     android.hardware.biometrics.fingerprint@2.1-service-fpc \
